@@ -26,38 +26,71 @@ export const CTASection = () => {
         variants={staggerContainer}
       >
         <div className="max-w-4xl mx-auto text-center">
+          {/* Heading */}
           <motion.h2
             className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-primary-foreground mb-6 leading-tight"
             variants={fadeInUp}
           >
-            Let's Build Your{' '}
+            Let&apos;s Build Your{' '}
             <span className="text-gradient-gold">Financial Future</span>{' '}
             Together
           </motion.h2>
+
+          {/* Subtext */}
           <motion.p
             className="text-lg md:text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto"
             variants={fadeInUp}
           >
-            Take the first step towards financial freedom. Our experts are ready to help you create a personalized plan for your success.
+            Take the first step towards financial freedom. Our experts are ready
+            to help you create a personalized plan for your success.
           </motion.p>
 
-          <motion.div className="flex flex-col sm:flex-row gap-4 justify-center" variants={fadeInUp}>
+          {/* CTA Buttons */}
+          <motion.div
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+            variants={fadeInUp}
+          >
+            {/* Primary CTA */}
             <Button
               size="lg"
               className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold px-8 py-6 text-lg shadow-glow"
-              onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() =>
+                document
+                  .querySelector('#contact')
+                  ?.scrollIntoView({ behavior: 'smooth' })
+              }
             >
               <Phone className="mr-2 h-5 w-5" />
               Contact Us Today
             </Button>
+
+            {/* Secondary CTA — FIXED */}
             <Button
               size="lg"
               variant="outline"
-              className="border-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-semibold px-8 py-6 text-lg"
-              onClick={() => document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' })}
+              className="
+                group
+                bg-transparent
+                text-primary-foreground
+                border-2 border-primary-foreground/60
+                font-semibold
+                px-8
+                py-6
+                text-lg
+                transition-all
+                duration-300
+                hover:bg-primary-foreground
+                hover:text-primary
+                hover:shadow-lg
+              "
+              onClick={() =>
+                document
+                  .querySelector('#services')
+                  ?.scrollIntoView({ behavior: 'smooth' })
+              }
             >
               View Our Services
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
             </Button>
           </motion.div>
         </div>

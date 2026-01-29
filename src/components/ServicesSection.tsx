@@ -17,7 +17,7 @@ const services = [
     icon: Shield,
     title: 'Insurance Solutions',
     description: 'Protect what matters most with comprehensive insurance coverage tailored to your needs. Life, health, property, and more.',
-    features: ['Life Insurance', 'Health Coverage', 'Property Insurance'],
+    features: ['Life Insurance', 'Health Coverage', 'Motor Insurance'],
     color: 'text-secondary',
     bgColor: 'bg-secondary/10',
   },

@@ -5,8 +5,8 @@ import { fadeInUp, fadeInLeft, fadeInRight, staggerContainer } from '@/lib/anima
 const reasons = [
   {
     icon: Award,
-    title: 'Expert Financial Guidance',
-    description: 'Our team of certified professionals brings decades of combined experience to guide your financial decisions.',
+    title: 'Insurance You Can Trust',
+    description: 'Our advisors simplify insurance decisions with transparent advice and client-first solutions.',
   },
   {
     icon: Lock,
@@ -57,16 +57,16 @@ export const WhyChooseUsSection = () => {
             {/* Stats */}
             <motion.div className="grid grid-cols-3 gap-6" variants={fadeInLeft}>
               <div className="text-center p-4 rounded-xl bg-card shadow-soft">
-                <div className="text-3xl md:text-4xl font-bold text-primary mb-1">15+</div>
-                <div className="text-sm text-muted-foreground">Years Experience</div>
+                <div className="text-3xl md:text-4xl font-bold text-primary mb-1">Expert</div>
+                <div className="text-sm text-muted-foreground">Advisors</div>
               </div>
               <div className="text-center p-4 rounded-xl bg-card shadow-soft">
-                <div className="text-3xl md:text-4xl font-bold text-secondary mb-1">1000+</div>
+                <div className="text-3xl md:text-4xl font-bold text-secondary mb-1">200+</div>
                 <div className="text-sm text-muted-foreground">Happy Clients</div>
               </div>
               <div className="text-center p-4 rounded-xl bg-card shadow-soft">
-                <div className="text-3xl md:text-4xl font-bold text-gold mb-1">₹50Cr+</div>
-                <div className="text-sm text-muted-foreground">Assets Managed</div>
+                <div className="text-3xl md:text-4xl font-bold text-gold mb-1">Smart</div>
+                <div className="text-sm text-muted-foreground">Financial Planning</div>
               </div>
             </motion.div>
           </motion.div>

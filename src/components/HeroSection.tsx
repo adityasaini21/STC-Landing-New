@@ -2,7 +2,7 @@ import { ArrowRight, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
-import logo from '@/assets/stc-logo.png';
+import heroBg from '@/assets/OnlyBack.png'; // <-- Image 2
 
 export const HeroSection = () => {
   return (
@@ -10,10 +10,24 @@ export const HeroSection = () => {
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
     >
-      {/* Background with gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary via-navy-dark to-primary" />
+      {/* Background Image */}
+{/* Background Image */}
+<div
+  className="absolute inset-0 bg-cover bg-center"
+  style={{ backgroundImage: `url(${heroBg})` }}
+/>
 
-      {/* Subtle pattern overlay */}
+{/* Reduce blue color here (opacity control) */}
+<div className="absolute inset-0 bg-primary/40" />
+
+{/* Soft depth gradient (optional but recommended) */}
+<div className="absolute inset-0 bg-gradient-to-b from-navy-dark/40 via-transparent to-navy-dark/50" />
+
+
+      {/* Dark overlay for readability */}
+      <div className="absolute inset-0 bg-primary/80" />
+
+      {/* Pattern overlay (unchanged) */}
       <div
         className="absolute inset-0 opacity-10"
         style={{
@@ -23,38 +37,33 @@ export const HeroSection = () => {
         }}
       />
 
-      {/* Floating decorative elements */}
+      {/* Decorative elements (unchanged) */}
       <div className="absolute top-1/4 left-10 w-20 h-20 border border-secondary/20 rounded-full animate-float opacity-30" />
-      <div className="absolute bottom-1/3 right-16 w-32 h-32 border border-gold/20 rounded-full animate-float opacity-20" style={{ animationDelay: '2s' }} />
+      <div
+        className="absolute bottom-1/3 right-16 w-32 h-32 border border-gold/20 rounded-full animate-float opacity-20"
+        style={{ animationDelay: '2s' }}
+      />
 
       <motion.div
-        className="relative container mx-auto px-4 py-20 lg:py-32"
+        className="relative container mx-auto px-4 py-20 lg:py-32 z-10"
         initial="hidden"
         animate="visible"
         variants={staggerContainer}
       >
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-          {/* Logo */}
-          <motion.div className="mb-8" variants={fadeInUp}>
-            <img
-              src={logo}
-              alt="STC Wealth Care"
-              className="h-32 md:h-44 lg:h-52 w-auto object-contain drop-shadow-2xl"
-            />
-          </motion.div>
 
-          {/* Headline */}
+          {/* Heading */}
           <motion.h1
             className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-primary-foreground leading-tight mb-6"
             variants={fadeInUp}
           >
             Your Trusted Partner in{' '}
-            <span className="text-gradient-gold inline-block">Wealth</span>,{' '}
+            <span className="text-gradient-gold">Wealth</span>,{' '}
             <span className="text-secondary">Property</span> &{' '}
             <span className="text-sky">Financial Security</span>
           </motion.h1>
 
-          {/* Subheadline */}
+          {/* Subheading */}
           <motion.p
             className="text-lg md:text-xl text-primary-foreground/80 mb-4"
             variants={fadeInUp}
@@ -66,27 +75,55 @@ export const HeroSection = () => {
             className="text-base md:text-lg text-primary-foreground/70 max-w-2xl mb-10"
             variants={fadeInUp}
           >
-            Expert financial guidance to help you build, protect, and grow your wealth with confidence.
+            Expert financial guidance to help you build, protect, and grow your
+            wealth with confidence.
           </motion.p>
 
           {/* CTA Buttons */}
-          <motion.div className="flex flex-col sm:flex-row gap-4" variants={fadeInUp}>
+          <motion.div
+            className="flex flex-col sm:flex-row gap-4"
+            variants={fadeInUp}
+          >
             <Button
               size="lg"
               className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold px-8 py-6 text-lg shadow-glow animate-pulse-glow"
-              onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+               onClick={() => {
+    window.open(
+      'https://wa.me/918423798699?text=Hello%2C%20I%20am%20interested%20in%20your%20financial%20and%20insurance%20services',
+    '_blank'
+    );
+  }}
             >
               <Shield className="mr-2 h-5 w-5" />
               Get Free Consultation
             </Button>
+
             <Button
               size="lg"
               variant="outline"
-              className="border-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-semibold px-8 py-6 text-lg"
-              onClick={() => document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' })}
+              className="
+                group
+                bg-transparent
+                text-primary-foreground
+                border-2 border-primary-foreground/60
+                font-semibold
+                px-8
+                py-6
+                text-lg
+                transition-all
+                duration-300
+                hover:bg-primary-foreground
+                hover:text-primary
+                hover:shadow-lg
+              "
+              onClick={() =>
+                document
+                  .querySelector('#services')
+                  ?.scrollIntoView({ behavior: 'smooth' })
+              }
             >
               Explore Services
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
             </Button>
           </motion.div>
 
@@ -97,11 +134,11 @@ export const HeroSection = () => {
           >
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-secondary" />
-              <span>Trusted by 1000+ Clients</span>
+              <span>Client Focused</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-secondary" />
-              <span>15+ Years Experience</span>
+              <span>Trusted by 200+ Clients</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-secondary" />
@@ -111,11 +148,11 @@ export const HeroSection = () => {
         </div>
       </motion.div>
 
-      {/* Bottom wave */}
+      {/* Bottom wave (unchanged) */}
       <div className="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+        <svg viewBox="0 0 1440 120" className="w-full">
           <path
-            d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z"
+            d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H0Z"
             fill="hsl(var(--background))"
           />
         </svg>

@@ -1,7 +1,12 @@
-import { Target, Eye, TrendingUp } from 'lucide-react';
+import { Target, Eye } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { fadeInUp, fadeInLeft, fadeInRight, scaleIn, staggerContainer } from '@/lib/animations';
-import logo from '@/assets/stc-logo.png';
+import {
+  fadeInUp,
+  fadeInLeft,
+  fadeInRight,
+  staggerContainer,
+} from '@/lib/animations';
+import logo from '@/assets/USeThisTwo.png';
 
 export const AboutSection = () => {
   return (
@@ -21,31 +26,14 @@ export const AboutSection = () => {
               <div className="absolute top-0 right-0 w-40 h-40 bg-secondary/20 rounded-full blur-3xl" />
               <div className="absolute bottom-0 left-0 w-32 h-32 bg-gold/20 rounded-full blur-2xl" />
 
+              {/* Logo */}
               <img
                 src={logo}
                 alt="STC Wealth Care"
-                className="relative z-10 w-full max-w-sm mx-auto drop-shadow-2xl"
+                className="relative z-10 w-full max-w-lg mx-auto drop-shadow-2xl"
+
               />
             </div>
-
-            {/* Floating card */}
-            <motion.div
-              className="absolute -bottom-6 -right-6 md:right-6 bg-card rounded-2xl shadow-large p-6 max-w-xs"
-              variants={scaleIn}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-secondary" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-foreground">98%</div>
-                  <div className="text-sm text-muted-foreground">Client Satisfaction</div>
-                </div>
-              </div>
-            </motion.div>
           </motion.div>
 
           {/* Right - Content */}
@@ -61,19 +49,33 @@ export const AboutSection = () => {
             >
               About STC Wealth Care
             </motion.span>
+
             <motion.h2
               className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground mb-6 leading-tight"
               variants={fadeInRight}
             >
               Your Partner in{' '}
-              <span className="text-primary">Long-Term</span>{' '}
-              Wealth Planning
+              <span className="text-primary">Long-Term</span> Wealth Planning
             </motion.h2>
-            <motion.p className="text-muted-foreground text-lg mb-6" variants={fadeInRight}>
-              STC Wealth Care was founded with a singular mission: to make professional financial services accessible to everyone. With over 15 years of experience, we have helped thousands of families and businesses achieve their financial goals.
+
+            <motion.p
+              className="text-muted-foreground text-lg mb-6"
+              variants={fadeInRight}
+            >
+              STC Wealth Care was founded with a singular mission: to make
+              professional financial services accessible to everyone. With over
+              15 years of experience, we have helped thousands of families and
+              businesses achieve their financial goals.
             </motion.p>
-            <motion.p className="text-muted-foreground mb-8" variants={fadeInRight}>
-              Our comprehensive approach combines real estate expertise, insurance solutions, and financial assistance to create a holistic wealth management experience. We believe in building lasting relationships based on trust, transparency, and results.
+
+            <motion.p
+              className="text-muted-foreground mb-8"
+              variants={fadeInRight}
+            >
+              Our comprehensive approach combines real estate expertise,
+              insurance solutions, and financial assistance to create a holistic
+              wealth management experience. We believe in building lasting
+              relationships based on trust, transparency, and results.
             </motion.p>
 
             {/* Mission & Vision */}
@@ -83,9 +85,13 @@ export const AboutSection = () => {
                   <Target className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Our Mission</h3>
+                  <h3 className="font-semibold text-foreground mb-1">
+                    Our Mission
+                  </h3>
                   <p className="text-muted-foreground text-sm">
-                    To empower individuals and businesses with the knowledge and tools to make informed financial decisions and build lasting wealth.
+                    To empower individuals and businesses with the knowledge and
+                    tools to make informed financial decisions and build lasting
+                    wealth.
                   </p>
                 </div>
               </motion.div>
@@ -95,9 +101,13 @@ export const AboutSection = () => {
                   <Eye className="w-6 h-6 text-secondary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Our Vision</h3>
+                  <h3 className="font-semibold text-foreground mb-1">
+                    Our Vision
+                  </h3>
                   <p className="text-muted-foreground text-sm">
-                    To become India's most trusted financial services partner, known for our integrity, expertise, and unwavering commitment to client success.
+                    To become India's most trusted financial services partner,
+                    known for our integrity, expertise, and unwavering
+                    commitment to client success.
                   </p>
                 </div>
               </motion.div>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import logo from '@/assets/stc-logo.png';
+import logo from '@/assets/USeThisTwo.png';
 
 const navLinks = [
   { href: '#home', label: 'Home' },
@@ -10,6 +10,14 @@ const navLinks = [
   { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
 ];
+
+// ✅ WhatsApp helper (reuse everywhere)
+const openWhatsApp = () => {
+  window.open(
+    'https://wa.me/918423798699?text=Hello%2C%20I%20am%20interested%20in%20your%20insurance%20and%20financial%20services',
+    '_blank'
+  );
+};
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -23,7 +31,10 @@ export const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     e.preventDefault();
     const element = document.querySelector(href);
     if (element) {
@@ -42,8 +53,24 @@ export const Header = () => {
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         {/* Logo */}
-        <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="flex items-center gap-2">
-          <img src={logo} alt="STC Wealth Care" className="h-12 md:h-14 w-auto object-contain" />
+        <a
+          href="#home"
+          onClick={(e) => handleNavClick(e, '#home')}
+          className="flex items-center gap-2"
+        >
+          <img
+            src={logo}
+            alt="STC Wealth Care"
+            className="
+              h-12 
+              md:h-24
+              w-auto 
+              object-contain 
+              transition-transform 
+              duration-300 
+              hover:scale-105
+            "
+          />
         </a>
 
         {/* Desktop Navigation */}
@@ -60,10 +87,11 @@ export const Header = () => {
               {link.label}
             </a>
           ))}
+
+          {/* ✅ WhatsApp Button */}
           <Button
-            variant="default"
             className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold px-6"
-            onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={openWhatsApp}
           >
             Get Consultation
           </Button>
@@ -93,11 +121,12 @@ export const Header = () => {
                 {link.label}
               </a>
             ))}
+
+            {/* ✅ WhatsApp Button (Mobile) */}
             <Button
-              variant="default"
               className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold mt-2"
               onClick={() => {
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+                openWhatsApp();
                 setIsMobileMenuOpen(false);
               }}
             >
