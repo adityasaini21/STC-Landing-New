@@ -24,7 +24,7 @@ const rightColumn = [
   {
     icon: Mail,
     title: 'Email Us',
-    details: ['stcwealthcare@info.com'],
+    details: ['info@stcwealthcare.com'],
   },
   {
     icon: Clock,

@@ -89,7 +89,7 @@ export const HeroSection = () => {
               className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold px-8 py-6 text-lg shadow-glow animate-pulse-glow"
                onClick={() => {
     window.open(
-      'https://wa.me/918423798699?text=Hello%2C%20I%20am%20interested%20in%20your%20financial%20and%20insurance%20services',
+      'https://wa.me/917905130138?text=Hello%2C%20I%20am%20interested%20in%20your%20financial%20and%20insurance%20services',
     '_blank'
     );
   }}

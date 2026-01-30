@@ -14,7 +14,7 @@ const navLinks = [
 // ✅ WhatsApp helper (reuse everywhere)
 const openWhatsApp = () => {
   window.open(
-    'https://wa.me/918423798699?text=Hello%2C%20I%20am%20interested%20in%20your%20insurance%20and%20financial%20services',
+    'https://wa.me/917905130138?text=Hello%2C%20I%20am%20interested%20in%20your%20insurance%20and%20financial%20services',
     '_blank'
   );
 };

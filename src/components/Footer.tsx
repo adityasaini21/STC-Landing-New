@@ -1,13 +1,4 @@
-import { Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
 import logo from '@/assets/USeThisTwo.png';
-
-const socialLinks = [
-  { icon: Facebook, href: '#', label: 'Facebook' },
-  { icon: Twitter, href: '#', label: 'Twitter' },
-  { icon: Linkedin, href: '#', label: 'LinkedIn' },
-  { icon: Instagram, href: '#', label: 'Instagram' },
-  
-];
 
 const quickLinks = [
   { href: '#home', label: 'Home' },
@@ -18,7 +9,10 @@ const quickLinks = [
 ];
 
 export const Footer = () => {
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     e.preventDefault();
     const element = document.querySelector(href);
     if (element) {
@@ -32,29 +26,16 @@ export const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-<img
-  src={logo}
-  alt="STC Wealth Care"
-  className="h-24 md:h-28 lg:h-32 w-auto mb-6"
-/>
+            <img
+              src={logo}
+              alt="STC Wealth Care"
+              className="h-24 md:h-28 lg:h-32 w-auto mb-6"
+            />
 
             <p className="text-primary-foreground/80 mb-6 max-w-md">
-              Your trusted partner in wealth management, real estate, insurance, and financial services. Building secure futures since 2009.
+              Your trusted partner in wealth management, real estate, insurance,
+              and financial services. Building secure futures with confidence.
             </p>
-            
-            {/* Social Links */}
-            <div className="flex gap-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="w-10 h-10 rounded-lg bg-primary-foreground/10 flex items-center justify-center hover:bg-secondary transition-colors"
-                >
-                  <social.icon className="w-5 h-5" />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -82,9 +63,9 @@ export const Footer = () => {
               <li>Real Estate Consulting</li>
               <li>Life Insurance</li>
               <li>Health Insurance</li>
+              <li>Motor Insurance</li>
               <li>Personal Loans</li>
               <li>Business Finance</li>
-              <li>Investment Advisory</li>
             </ul>
           </div>
         </div>
